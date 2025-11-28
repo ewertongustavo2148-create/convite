@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Sociedade — Pífano Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral-deep: #C94B4B;
+            --ocean-deep: #1A3A5C;
+            --ocean-medium: #2D5A7B;
+            --sand-warm: #E8DCC4;
+            --sand-light: #F5F0E6;
+            --sunset-orange: #E07B4C;
+            --sunset-gold: #D4A84B;
+            --mangue-green: #2D5A45;
+            --white: #FEFCF9;
+            --black: #1A1A1A;
+            --gray-warm: #8B8378;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--sand-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .proposal {
+            max-width: 750px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(26, 58, 92, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .proposal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--coral-deep), var(--sunset-orange), var(--sunset-gold), var(--mangue-green), var(--ocean-deep));
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-medium) 100%);
+            padding: 50px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🎉';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 2rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        .header::after {
+            content: '🚀';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            animation: bounce 1s ease infinite 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 24px;
+        }
+
+        .header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--sunset-gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .content {
+            padding: 50px 60px;
+        }
+
+        .seal {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .seal-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sunset-gold) 0%, var(--sunset-orange) 100%);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(212, 168, 75, 0.4);
+        }
+
+        .greeting {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--ocean-deep);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .greeting span {
+            color: var(--coral-deep);
+            font-style: italic;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: var(--black);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .message.highlight {
+            background: var(--sand-light);
+            padding: 24px 30px;
+            border-radius: 16px;
+            border-left: 4px solid var(--coral-deep);
+            margin: 30px 0;
+        }
+
+        .message.center {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--ocean-deep);
+        }
+
+        .fun-list {
+            margin: 30px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .fun-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .fun-list li .emoji {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sand-warm), transparent);
+            margin: 40px 0;
+        }
+
+        .benefits {
+            background: var(--ocean-deep);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .benefits h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .benefit-item .icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .benefit-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .benefit-item p {
+            font-size: 0.9rem;
+            color: var(--sand-warm);
+            opacity: 0.9;
+        }
+
+        .signature-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .signature-section p {
+            font-size: 1rem;
+            color: var(--gray-warm);
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--ocean-deep);
+            margin-bottom: 8px;
+        }
+
+        .signature-role {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--coral-deep);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--coral-deep) 0%, var(--sunset-orange) 100%);
+            margin: 40px -60px -50px;
+            padding: 40px 60px;
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 24px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--coral-deep);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--coral-deep);
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 30px 60px;
+            background: var(--sand-light);
+            margin: 0 -60px;
+        }
+
+        .footer-note p {
+            font-size: 0.85rem;
+            color: var(--gray-warm);
+            font-style: italic;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 40px 30px;
+            }
+
+            .header {
+                padding: 40px 30px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                margin: 40px -30px -40px;
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="proposal">
+        <div class="header">
+            <svg class="logo" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="90" cy="90" r="85" stroke="#FEFCF9" stroke-width="2" fill="none"/>
+                <path d="M45 90 Q67.5 60, 90 90 T 135 90" stroke="#C94B4B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="85" y="45" width="10" height="90" rx="5" fill="#FEFCF9"/>
+                <circle cx="90" cy="60" r="4" fill="#C94B4B"/>
+                <circle cx="90" cy="80" r="4" fill="#E07B4C"/>
+                <circle cx="90" cy="100" r="4" fill="#D4A84B"/>
+                <circle cx="90" cy="120" r="4" fill="#2D5A45"/>
+            </svg>
+            <h1>Pífano Tech</h1>
+            <p class="subtitle">Documento Altamente Confidencial*</p>
+        </div>
+
+        <div class="content">
+            <div class="seal">
+                <span class="seal-badge">🔥 Convite Oficial de Sociedade 🔥</span>
+            </div>
+
+            <h2 class="greeting">Prezada <span>Camila Silva</span>,</h2>
+
+            <p class="message">
+                Após intensas deliberações, várias reuniões (algumas até produtivas), análise de dados quantitativos e qualitativos, consulta ao horóscopo, e uma sessão de brainstorm regada a café e coxinha, chegamos a uma conclusão unânime:
+            </p>
+
+            <p class="message highlight">
+                <strong>Você foi oficialmente escolhida para integrar o quadro societário da Pífano Tech!</strong> 🎊
+            </p>
+
+            <p class="message">
+                Sim, você leu certo. Não é spam, não é golpe do PIX, nem aquele primo pedindo dinheiro emprestado. É real. Tão real quanto a vontade de um recifense de defender que bolo de rolo é patrimônio da humanidade.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="message center">
+                Por que você? Simples:
+            </p>
+
+            <ul class="fun-list">
+                <li>
+                    <span class="emoji">🧠</span>
+                    <span>Você tem aquela combinação rara de <strong>inteligência</strong>, <strong>criatividade</strong> e <strong>vontade de fazer acontecer</strong> — tipo um ChatGPT, mas com sentimentos e CPF</span>
+                </li>
+                <li>
+                    <span class="emoji">🤝</span>
+                    <span>A gente confia em você mais do que em previsão do tempo para o Carnaval de Olinda</span>
+                </li>
+                <li>
+                    <span class="emoji">🚀</span>
+                    <span>Você entende que startup é 10% glamour e 90% resolver pepino às 23h de um domingo</span>
+                </li>
+                <li>
+                    <span class="emoji">❤️</span>
+                    <span>E mais importante: você acredita no poder da tecnologia com alma nordestina</span>
+                </li>
+            </ul>
+
+            <div class="benefits">
+                <h3>O que você ganha com isso?</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="icon">👔</div>
+                        <h4>Título de Sócia</h4>
+                        <p>Para colocar no LinkedIn e impressionar a família no Natal</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="icon">🎢</div>
+                        <h4>Montanha-Russa Emocional</h4>
+                        <p>Experiência completa de empreender com altos e baixos</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="icon">☕</div>
+                        <h4>Café Infinito</h4>
+                        <p>Porque ninguém constrói IA dormindo (infelizmente)</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="icon">🌊</div>
+                        <h4>Orgulho Nordestino</h4>
+                        <p>Fazer parte de algo que nasceu no Recife e vai pro mundo</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="message">
+                Brincadeiras à parte (só algumas), esse convite é sério. Acreditamos muito no seu potencial e queremos você junto nessa jornada de soprar inovação nos negócios brasileiros.
+            </p>
+
+            <p class="message">
+                Juntos, vamos provar que dá pra fazer tecnologia de ponta sem precisar estar no Vale do Silício — basta estar no Vale do Capibaribe. 🌉
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="signature-section">
+                <p>Com carinho, entusiasmo e uma pitada de loucura,</p>
+                <p class="signature">Equipe Pífano Tech</p>
+                <p class="signature-role">Os loucos que acreditam em IA com sotaque</p>
+            </div>
+
+            <div class="cta-section">
+                <h3>E aí, topa embarcar nessa?</h3>
+                <p>Sua resposta vai definir o futuro da tecnologia nordestina. Sem pressão. 😅</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="aceitar()">🎉 ACEITO! Bora!</button>
+                    <button class="btn btn-secondary" onclick="pensar()">🤔 Deixa eu pensar...</button>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <p>* Tão confidencial que você pode mostrar pra todo mundo, a gente não liga.</p>
+            </div>
+        </div>
+    </div>
+
+    <canvas class="confetti" id="confetti"></canvas>
+
+    <script>
+        function aceitar() {
+            launchConfetti();
+            setTimeout(() => {
+                alert("🎉 ISSO AÍ! Bem-vinda à família Pífano Tech, Camila!\n\nAgora é oficial: você é sócia de uma startup de IA nordestina.\n\nVamos te redirecionar pro nosso Discord! 🚀");
+                window.location.href = "https://discord.gg/UMCwrTRT";
+            }, 1500);
+        }
+
+        function pensar() {
+            alert("😏 Tá bom Camila, a gente espera...\n\nMas não demora muito não, viu?\n\nEnquanto isso, vou ali tomar um cafézinho. ☕\n\n(Spoiler: você vai aceitar, a gente sabe)");
+        }
+
+        // Confetti animation
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const pieces = [];
+            const colors = ['#C94B4B', '#E07B4C', '#D4A84B', '#2D5A45', '#1A3A5C', '#4A8DB7'];
+
+            for (let i = 0; i < 150; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: Math.random() * 0.2 - 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                pieces.forEach((p, i) => {
+                    p.y += p.speed;
+                    p.x += Math.sin(p.angle) * 2;
+                    p.angle += p.spin;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size / 2);
+                    ctx.restore();
+
+                    if (p.y > canvas.height) {
+                        pieces.splice(i, 1);
+                    }
+                });
+
+                if (pieces.length > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
